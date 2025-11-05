@@ -176,4 +176,3 @@ while True:
     except Exception as e:
         print(f"Unexpected error in main loop: {e}")
         time.sleep(1)  # Pause briefly on error
-
