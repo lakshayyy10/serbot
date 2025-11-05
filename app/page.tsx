@@ -42,13 +42,25 @@ export default function App() {
     }
   };
 
-  const runTest = async (test: string) => {
-    await fetch("/command", {
+const runTest = async (test: string) => {
+  try {
+    const res = await fetch("/command", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ test }),
     });
-  };
+
+    if (res.ok) {
+      console.log(`${test} sent`);
+      alert(`${test} sent to server`);
+    } else {
+      alert(`Failed to send ${test}`);
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Error sending test command");
+  }
+};
 
   return (
     <div className="min-h-screen bg-black text-white p-6">
